@@ -1,0 +1,38 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import DownloadCTA from "../components/DownloadCTA.astro";
+
+const features = [
+  {
+    title: "Brza dostupnost",
+    text: "Dokument je odmah dostupan za preuzimanje."
+  },
+  {
+    title: "Zvanični podaci",
+    text: "Sadrži ažurirane i proverene informacije."
+  },
+  {
+    title: "Bez registracije",
+    text: "Nije potreban nalog niti ostavljanje podataka."
+  }
+];
+---
+
+<MainLayout
+  title="Primer landing stranice"
+  description="Preuzmite zvanični PDF dokument sa svim potrebnim informacijama."
+>
+  <Hero
+    title="Zvanični dokument za preuzimanje"
+    subtitle="Sve informacije na jednom mestu u PDF formatu."
+  />
+
+  <Features items={features} />
+
+  <DownloadCTA
+    text="Preuzmi PDF dokument"
+    file="/docs/primer-dokument.pdf"
+  />
+</MainLayout>

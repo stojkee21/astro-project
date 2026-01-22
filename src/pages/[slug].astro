@@ -1,0 +1,43 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
+import Features from "../components/Features.astro";
+import DownloadCTA from "../components/DownloadCTA.astro";
+
+import { landingPages } from "../data/lpData";
+import type { LandingPage } from "../data/lpData";
+
+/**
+ * Astro mora unapred da zna
+ * koje stranice da izgeneriše
+ */
+export function getStaticPaths() {
+  return landingPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page }
+  }));
+}
+
+type Props = {
+  page: LandingPage;
+};
+
+const { page } = Astro.props as Props;
+---
+
+<MainLayout
+  title={page.title}
+  description={page.description}
+>
+  <Hero
+    title={page.heroTitle}
+    subtitle={page.heroSubtitle}
+  />
+
+  <Features items={page.features} />
+
+  <DownloadCTA
+    text="Preuzmi PDF dokument"
+    file={page.pdf}
+  />
+</MainLayout>
