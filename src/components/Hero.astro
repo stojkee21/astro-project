@@ -2,26 +2,16 @@
 const { title, subtitle } = Astro.props;
 ---
 
-<section>
-  <h1>{title}</h1>
-  <p>{subtitle}</p>
+<section class="py-24 text-center">
+  <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">
+    {title}
+  </h1>
+
+  <h1 class="text-[80px] text-red-500 font-black">
+    TEST HERO
+  </h1>
+
+  <p class="max-w-2xl mx-auto text-lg text-gray-500 dark:text-gray-400">
+    {subtitle}
+  </p>
 </section>
-
-<style>
-.hero {
-  text-align: center;
-  padding: 6rem 1rem 4rem;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin-bottom: 1rem;
-}
-
-.hero p {
-  font-size: 1.2rem;
-  color: var(--muted);
-  max-width: 700px;
-  margin: 0 auto;
-}
-</style>

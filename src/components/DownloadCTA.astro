@@ -2,30 +2,9 @@
 const { text, file } = Astro.props;
 ---
 
-<section>
-  <a href={file} download>
+<section class="text-center mt-24">
+  <a class="px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700
+          text-white transition">
     {text}
   </a>
 </section>
-
-<style>
-.cta {
-  margin-top: 4rem;
-  text-align: center;
-}
-
-.cta a {
-  display: inline-block;
-  padding: 1rem 2.5rem;
-  background: var(--brand);
-  color: var(--brand-contrast);
-  font-weight: 600;
-  border-radius: 999px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cta a:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
-}
-</style>

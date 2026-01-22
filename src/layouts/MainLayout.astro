@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/tailwind.css";
 
 const {
   title = "Default title",
@@ -8,46 +9,31 @@ const {
 ---
 
 <!DOCTYPE html>
-<html lang="sr">
+<html
+  lang="sr"
+  class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100"
+>
   <head>
-    <link rel="stylesheet" href="/styles/global.css" />
-    <link rel="stylesheet" href="/styles/theme.css" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
     <title>{title}</title>
     <meta name="description" content={description} />
-
   </head>
+
   <body>
-    <header>
-      <nav>
-        <a href="/">Početna</a>
+    <header class="border-b border-gray-200 dark:border-gray-700">
+      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="font-semibold">Početna</a>
         <ThemeToggle />
       </nav>
     </header>
 
-    <main>
+    <main class="max-w-6xl mx-auto px-6">
       <slot />
     </main>
 
-    <footer>
-      <p>© 2026 Firma</p>
+    <footer class="mt-24 py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+      © 2026 Block Agency. Sva prava zadržana.
     </footer>
   </body>
 </html>
-
-<style>
-header {
-  padding: 1.5rem;
-  border-bottom: 1px solid #eee;
-}
-
-footer {
-  margin-top: 4rem;
-  padding: 2rem;
-  text-align: center;
-  font-size: 0.9rem;
-  color: #777;
-}
-</style>
